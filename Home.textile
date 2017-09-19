@@ -10,10 +10,10 @@ ss -n | grep tcp | awk '{print $6}' | cut -d: -f1 | sed -e '/^$/d' |sort | uniq 
 
 PostgreSQL tips
 Get object oid
-SELECT oid, relname from pg_class where relname = '<object_name>';
+SELECT oid, relname from pg_class where relname = 'object_name';
 
 Get live tuples count
-SELECT pg_stat_get_live_tuples('<oid>');
+SELECT pg_stat_get_live_tuples('oid');
 
 Get object size
-SELECT pg_size_pretty(pg_relation_size('<object_name>'));
+SELECT pg_size_pretty(pg_relation_size('object_name'));
