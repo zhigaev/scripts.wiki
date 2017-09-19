@@ -1,0 +1,19 @@
+Bash tips
+Remote ssh port forwarding 
+ssh -R 8000:localhost:80 user@example.com
+
+Count requests in log file from each address. The first part of log file must be ip address.
+cat /var/www/log/access.log |awk '{print $1}' |sort |uniq -c |sort -n
+
+Count connections in system from each address
+ss -n | grep tcp | awk '{print $6}' | cut -d: -f1 | sed -e '/^$/d' |sort | uniq -c | sort -n
+
+PostgreSQL tips
+Get object oid
+SELECT oid, relname from pg_class where relname = '<object_name>';
+
+Get live tuples count
+SELECT pg_stat_get_live_tuples('<oid>');
+
+Get object size
+SELECT pg_size_pretty(pg_relation_size('<object_name>'));
