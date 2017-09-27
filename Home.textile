@@ -1,25 +1,25 @@
 Bash tips
 Remote ssh port forwarding 
-ssh -R 8000:localhost:80 user@example.com
+@ssh -R 8000:localhost:80 user@example.com@
 
 Count requests in log file from each address. The first part of log file must be ip address.
-cat /var/www/log/access.log |awk '{print $1}' |sort |uniq -c |sort -n
+@cat /var/www/log/access.log |awk '{print $1}' |sort |uniq -c |sort -n@
 
 Count connections in system from each address
-ss -n | grep tcp | awk '{print $6}' | cut -d: -f1 | sed -e '/^$/d' |sort | uniq -c | sort -n
+@ss -n | grep tcp | awk '{print $6}' | cut -d: -f1 | sed -e '/^$/d' |sort | uniq -c | sort -n@
 
 Dump HTTP headers in tcpdump
 @tcpdump -A -s0 'tcp port 80 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12]&0xf0)>>2)) != 0)' | egrep --line-buffered "^........(GET |HTTP\/|POST |HEAD )|^[A-Za-z0-9-]+: " | sed -r 's/^........(GET |HTTP\/|POST |HEAD )/\n\1/g'@
 
 PostgreSQL tips
 Get object oid
-SELECT oid, relname from pg_class where relname = 'object_name';
+@SELECT oid, relname from pg_class where relname = 'object_name';@
 
 Get live tuples count
-SELECT pg_stat_get_live_tuples('oid');
+@SELECT pg_stat_get_live_tuples('oid');@
 
 Get object size
-SELECT pg_size_pretty(pg_relation_size('object_name'));
+@SELECT pg_size_pretty(pg_relation_size('object_name'));@
 
 Full vacuum
-vacuum (full, verbose) object_name;
+@vacuum (full, verbose) object_name;@
