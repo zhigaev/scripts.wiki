@@ -8,6 +8,9 @@ cat /var/www/log/access.log |awk '{print $1}' |sort |uniq -c |sort -n
 Count connections in system from each address
 ss -n | grep tcp | awk '{print $6}' | cut -d: -f1 | sed -e '/^$/d' |sort | uniq -c | sort -n
 
+Dump HTTP headers in tcpdump
+tcpdump -A -s 10240 'tcp port 80 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12]&0xf0)>>2)) != 0)' | egrep --line-buffered "^........(GET |HTTP\/|POST |HEAD )|^[A-Za-z0-9-]+: " | sed -r 's/^........(GET |HTTP\/|POST |HEAD )/\n\1/g'
+
 PostgreSQL tips
 Get object oid
 SELECT oid, relname from pg_class where relname = 'object_name';
