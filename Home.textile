@@ -8,6 +8,9 @@ Count requests in log file from each address. The first part of log file must be
 Count connections in system from each address
 @ss -n | grep tcp | awk '{print $6}' | cut -d: -f1 | sed -e '/^$/d' |sort | uniq -c | sort -n@
 
+Memory RSS distribution by process
+@ps aux  | awk '{print $6/1024 " MB\t\t" $11}'  | sort -n@
+
 Dump HTTP headers in tcpdump
 @tcpdump -A -s0 'tcp port 80 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12]&0xf0)>>2)) != 0)' | egrep --line-buffered "^........(GET |HTTP\/|POST |HEAD )|^[A-Za-z0-9-]+: " | sed -r 's/^........(GET |HTTP\/|POST |HEAD )/\n\1/g'@
 
