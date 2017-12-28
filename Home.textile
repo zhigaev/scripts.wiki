@@ -3,7 +3,7 @@ Remote ssh port forwarding
 ssh -R 8000:localhost:80 user@example.com
 
 Count total threads running
-@ps -eo nlwp | tail -n +2 | awk '{ num_threads += $1 } END { print num_threads }'
+ps -eo nlwp | tail -n +2 | awk '{ num_threads += $1 } END { print num_threads }'
 
 Count requests in log file from each address. The first part of log file must be ip address.
 @cat /var/www/log/access.log |awk '{print $1}' |sort |uniq -c |sort -n@
